@@ -643,3 +643,58 @@ res$final_auc
 res$final_or_table
 head(res$leaderboard, 10)
 ```
+
+Code output:
+```
+> # Inspect results:
+> res$best_predictors   # the chosen variables
+[1] "Hunt_Hess"     "cisternal_SAH" "hydrocephalus"
+> res$cv_auc_best       # best cross-validated AUC
+[1] 0.6882889
+> res$final_auc         # apparent AUC on full data (optimistic)
+[1] 0.7081281
+> res$final_or_table    # ORs with Wald 95% CI
+           term          OR      CI_low    CI_high            p
+1   (Intercept) 0.009660865 0.001839007 0.05075147 4.206852e-08
+2     Hunt_Hess 1.315294081 1.073630991 1.61135300 8.146962e-03
+3 cisternal_SAH 1.969168752 1.084022274 3.57707186 2.608770e-02
+4 hydrocephalus 1.659548140 0.903045159 3.04979214 1.027795e-01
+> head(res$leaderboard, 10)  # top 10 models by CV AUC
+                                                  predictors n_predictors    auc_cv  max_vif
+56                 Hunt_Hess + cisternal_SAH + hydrocephalus            3 0.6882889 1.240172
+53               Hunt_Hess + Modified_Fisher + hydrocephalus            3 0.6866918 1.366458
+99           Hunt_Hess + IVH + cisternal_SAH + hydrocephalus            4 0.6828048 1.490406
+98         Hunt_Hess + Modified_Fisher + IVH + hydrocephalus            4 0.6819581 1.627128
+80           age + Hunt_Hess + cisternal_SAH + hydrocephalus            4 0.6809190 1.263521
+97        Hunt_Hess + Fisher + cisternal_SAH + hydrocephalus            4 0.6780904 1.529721
+110    age + Hunt_Hess + IVH + cisternal_SAH + hydrocephalus            5 0.6757043 1.519264
+77         age + Hunt_Hess + Modified_Fisher + hydrocephalus            4 0.6753579 1.391375
+117 Hunt_Hess + Fisher + IVH + cisternal_SAH + hydrocephalus            5 0.6751270 2.667598
+29                         age + Hunt_Hess + Modified_Fisher            3 0.6747149 1.147088
+
+# MAIN
+> res$best_predictors
+[1] "Hunt_Hess"     "cisternal_SAH" "hydrocephalus"
+> res$cv_auc_best
+[1] 0.681073
+> res$final_auc
+[1] 0.7081281
+> res$final_or_table
+           term         OR      CI_low    CI_high            p
+1   (Intercept) 0.01080018 0.001863032 0.04948247 2.141054e-11
+2     Hunt_Hess 1.31150160 1.072739128 1.60624591 8.216120e-03
+3 cisternal_SAH 1.91680941 1.092234466 3.56695701 2.248405e-02
+4 hydrocephalus 1.65021075 0.903493443 3.03076001 1.030809e-01
+> head(res$leaderboard, 10)
+                                                     predictors n_predictors    auc_cv  max_vif
+69                    Hunt_Hess + cisternal_SAH + hydrocephalus            3 0.6810730 1.320711
+66                  Hunt_Hess + Modified_Fisher + hydrocephalus            3 0.6798607 1.424861
+122         Hunt_Hess + Poor_HH + cisternal_SAH + hydrocephalus            4 0.6788023 4.497593
+128             Hunt_Hess + IVH + cisternal_SAH + hydrocephalus            4 0.6769743 1.589540
+126           Hunt_Hess + Modified_Fisher + IVH + hydrocephalus            4 0.6764163 1.594784
+18                                  Hunt_Hess + Modified_Fisher            2 0.6760534 1.184593
+57                        Hunt_Hess + Poor_HH + Modified_Fisher            3 0.6758796 4.457285
+127 Hunt_Hess + Modified_Fisher + cisternal_SAH + hydrocephalus            4 0.6757043 7.695765
+38                            age + Hunt_Hess + Modified_Fisher            3 0.6746975 1.215602
+119       Hunt_Hess + Poor_HH + Modified_Fisher + hydrocephalus            4 0.6741264 4.563900
+```
